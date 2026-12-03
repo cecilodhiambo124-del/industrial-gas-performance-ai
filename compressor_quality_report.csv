@@ -1,0 +1,11 @@
+timestamp,pressure_bar,temperature_c,airflow_nm3_h,power_kw,pressure_valid,temperature_valid,airflow_valid,power_valid,timestamp_duplicate,quality_issues,quality_status,sec_kwh_nm3
+2026-12-03 08:00,6.5,24,150,18.0,True,True,True,True,False,[],VALID,0.12
+2026-12-03 08:05,6.5,25,150,18.3,True,True,True,True,False,[],VALID,0.12200000000000001
+2026-12-03 08:10,7.0,26,150,20.0,True,True,True,True,False,[],VALID,0.13333333333333333
+2026-12-03 08:15,,27,150,20.5,False,True,True,True,False,['Missing pressure'],INVALID,
+2026-12-03 08:20,6.5,25,0,18.0,True,True,False,True,False,['Zero or negative airflow'],INVALID,
+2026-12-03 08:25,9.5,28,150,22.0,False,True,True,True,False,['Pressure outside screening limits'],REVIEW,
+2026-12-03 08:30,6.5,29,-10,18.5,True,True,False,True,False,['Zero or negative airflow'],INVALID,
+2026-12-03 08:35,6.5,30,150,19.0,True,True,True,True,True,['Duplicate timestamp'],REVIEW,
+2026-12-03 08:35,6.5,30,150,19.0,True,True,True,True,True,['Duplicate timestamp'],REVIEW,
+2026-12-03 08:45,6.5,32,150,0.0,True,True,True,False,False,['Zero or negative power'],INVALID,
