@@ -1,110 +1,80 @@
-
 # Industrial Gas Production Performance Intelligence
 
-## 1. Project Overview
+An industrial AI research project focused on compressor energy performance, industrial data quality and machine learning for gas-production facilities, including Pressure Swing Adsorption (PSA) oxygen generation.
 
-This project explores the application of data analytics and artificial intelligence to improve energy efficiency, equipment reliability, and operational performance in industrial gas production facilities.
+## Engineering problem
 
-The initial focus is compressor performance analysis, specifically investigating the relationship between electrical energy consumption, delivered airflow, and operating pressure.
+Compressed air is an energy-intensive utility. Changes in operating conditions, equipment condition and measurement quality can obscure opportunities to improve efficiency. The objective is to investigate how data analytics and machine learning can complement conventional PLC/SCADA monitoring to support evidence-based engineering decisions.
 
-The long-term objective is to develop an intelligent decision-support system that uses industrial operating data and machine learning to identify inefficiencies, detect abnormal operating patterns, and support process optimisation.
+The project develops two deliberately separate analysis tracks.
 
-## 2. Business Problem
+## Track 1: Specific energy consumption (synthetic experiments)
 
-Industrial gas production facilities rely on energy-intensive equipment, particularly air compressors and Pressure Swing Adsorption (PSA) oxygen generation systems.
+Specific energy consumption (SEC) relates the electricity used to the gas delivered:
 
-Inefficient compressor operation, variations in operating conditions, and equipment deterioration can increase electricity costs, reduce production efficiency, and contribute to unplanned downtime.
+```
+SEC (kWh/Nm³) = electrical power (kW) / airflow (Nm³/h)
+```
 
-Conventional monitoring systems primarily rely on predefined operating thresholds and operator interpretation. Although useful, these approaches may not adequately capture complex relationships between equipment operating conditions and energy performance.
+The calculation requires positive, measured airflow and power values on a consistent basis. The current illustrative experiments explore SEC calculation, reference baselines, measurement validation and supervised regression.
 
-This project investigates how data analytics and machine learning can complement conventional industrial monitoring by identifying performance deviations and providing actionable operational insights.
+| Component | Description |
+| --- | --- |
+| [SEC fundamentals](Industrial_ai_foundations/compressor_sec_basics.py) | Calculate SEC and handle offline equipment and invalid gas volumes. |
+| [Energy performance analysis](src/compressor_analysis.py) | Compare illustrative observations with a median-based SEC reference and a screening threshold. |
+| [Data quality audit](src/data_quality_audit.py) | Identify missing measurements, duplicate timestamps and values requiring review; compute SEC for valid observations. |
+| [Example audit report](compressor_quality_report.csv) | Output from the illustrative data-quality exercise. |
+| [First SEC regression](src/first_sec_regression.py) | Fit a scikit-learn linear regression to 25 synthetic pressure, temperature and SEC observations; evaluate on a five-observation holdout. |
 
-## 3. Project Objectives
+The thresholds and model results in this track are educational demonstrations, not validated alarm limits or evidence of performance on a real compressor. Running status, valid measurement ranges and appropriate screening policies must be defined for each deployment.
 
-The project aims to:
+## Track 2: Real-world compressor electrical-load analysis (in development)
 
-- Analyse compressor energy consumption relative to delivered airflow.
-- Establish engineering-based performance benchmarks.
-- Investigate the relationship between operating pressure, electrical power, and airflow.
-- Develop data-processing techniques for industrial sensor measurements.
-- Apply machine learning to predict expected energy consumption.
-- Investigate abnormal operating patterns and potential equipment deterioration.
-- Explore intelligent approaches to industrial process optimisation.
-- Develop a foundation for integrating AI-driven insights into industrial automation and monitoring systems.
+A public SCADA energy dataset from an Irish manufacturing facility provides a separate empirical benchmark with 15-minute electrical measurements from two compressors. The prepared educational extract contains 42,361 recorded asset-window observations, covering May–December 2025.
 
-## 4. Initial Input Variables
+The benchmark will be used to:
 
-- Electrical input power (kW)
-- Delivered airflow (Nm³/h)
-- Discharge pressure (bar)
-- Operating status
+- Analyse data coverage, missing observations and source reliability flags.
+- Characterise electrical-load patterns and available interval energy.
+- Compare simple forecasting baselines and classical machine-learning models on chronological holdouts.
+- Investigate load anomalies and the robustness of analytical methods under incomplete data.
 
-## 5. Future Input Variables
+The public data does **not** contain delivered airflow, discharge pressure, temperature or mechanical-fault labels for these compressor streams. It cannot validate the synthetic SEC regression or establish actual equipment faults. See [data provenance and limitations](data/README.md).
 
-- Motor current
-- Bearing temperature
-- Vibration
-- Compressor operating hours
-- Start/stop frequency
-- Ambient conditions
-- Dryer dew point
+## Getting started
 
-## 6. Initial Output
+From the repository root, create and activate a Python virtual environment and install the dependencies used by the current examples:
 
-- Specific energy consumption (kWh/Nm³)
-- Investigation flag
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install pandas scikit-learn
+```
 
-## 7. Future Machine Learning Objectives
+Run the existing synthetic examples:
 
-- Estimate expected energy consumption.
-- Identify abnormal operating patterns.
-- Investigate equipment-performance deterioration.
-- Support maintenance and process decisions.
+```bash
+python Industrial_ai_foundations/compressor_sec_basics.py
+python src/compressor_analysis.py
+python src/data_quality_audit.py
+python src/first_sec_regression.py
+```
 
-## 8. Expected Business Value
+The quality audit writes an illustrative CSV in the working directory. The public dataset is maintained separately under `data/raw/`; no proprietary production records belong in this repository.
 
-- Lower energy consumption per unit of production.
-- Improved equipment reliability.
-- Reduced unnecessary investigations.
-- Better operational visibility.
-- Improved operational decision-making through data-driven insights.
+## Research roadmap
 
-## 9. Research Limitations
+1. Engineering calculations, sensor data validation and statistical fundamentals.
+2. Reproducible analysis of real SCADA data and leakage-aware electrical-load forecasting.
+3. Time-series analysis, anomaly screening and predictive-maintenance research.
+4. More advanced modelling, uncertainty analysis and interpretability.
+5. Decision-support prototypes and rigorous evaluation before any consideration of deployment.
 
-Initial measurements are synthetic and illustrative.
+## Status and limitations
 
-No validated plant fault diagnosis or operational control capability is claimed.
+The synthetic SEC calculation, data-quality audit and initial linear-regression examples are implemented. Real SCADA analysis is being developed; no empirical forecasting results or validated fault diagnosis are claimed yet.
 
-Future model performance and business benefits will require validation using representative industrial data and appropriate engineering measurements.
+Future work may incorporate measured airflow, pressure, equipment status, bearing temperature, vibration, motor current, operating hours and dew point where authorised and available. Any business benefits, including lower energy costs or improved reliability, are project goals rather than demonstrated outcomes.
 
-## 10. Development Roadmap
-
-The project will be developed progressively through the following stages:
-
-1. Engineering-based compressor performance analysis.
-2. Industrial data collection and preprocessing.
-3. Exploratory data analysis and visualisation.
-4. Classical machine learning for energy prediction.
-5. Anomaly detection and equipment-performance monitoring.
-6. Advanced modelling and intelligent process optimisation.
-7. Model evaluation and deployment-oriented development.
-
-## 11. Technology Stack
-
-Planned technologies include:
-
-- Python
-- NumPy
-- Pandas
-- Matplotlib
-- Scikit-learn
-- PyTorch
-- Git and GitHub
-
-Additional technologies will be introduced as the project develops.
-
-## 12. Project Status
-
-**Current stage:** Initial engineering analysis and Python foundations.
-
-The project is under active development. Initial measurements are illustrative, and machine-learning capabilities have not yet been implemented.
+The project is an offline research and learning portfolio, not a production control system.

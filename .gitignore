@@ -1,0 +1,16 @@
+# Python environments and generated caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+
+# Raw datasets and employer/private data (local only)
+/data/raw/
+/data/private/
